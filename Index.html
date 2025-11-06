@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenTech Pro - Technologie des Écrans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap'); /* Font for signatures */
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6366f1; --secondary: #8b5cf6; --accent: #ec4899; --success: #10b981; --warning: #f59e0b; --dark: #0f172a; --light: #f8fafc; --text: #334155; --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3); --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.4); }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); background-attachment: fixed; color: var(--text); line-height: 1.8; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%); animation: backgroundMove 15s ease-in-out infinite; pointer-events: none; z-index: 0; }
+        @keyframes backgroundMove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .content-wrapper { position: relative; z-index: 1; }
+        .navbar { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px); padding: 1.2rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, var(--primary), var(--accent)) 1; animation: slideDown 0.6s ease; }
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: flex; align-items: center; gap: 0.5rem; animation: glow 3s ease-in-out infinite; }
+        @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.5)); } 50% { filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.8)); } }
+        .logo i { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rotate 4s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .nav-controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+        .btn-group { display: flex; gap: 0.5rem; background: var(--light); padding: 0.4rem; border-radius: 50px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .btn { padding: 0.6rem 1.2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 0.5rem; font-family: 'Poppins', sans-serif; position: relative; overflow: hidden; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .lang-btn { background: transparent; color: var(--text); }
+        .lang-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+        .hero { max-width: 1400px; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+        .hero-content h1 { font-size: 3.5rem; font-weight: 800; color: white; margin-bottom: 1.5rem; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); animation: fadeInDown 1s ease; line-height: 1.2; }
+        .hero-content p { font-size: 1.3rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 3rem; animation: fadeInUp 1s ease 0.2s backwards; font-weight: 300; }
+        .hero-gradient-text { background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+        .section-divider { text-align: center; margin: 4rem 0 3rem; }
+        .section-divider h2 { font-size: 2.5rem; font-weight: 800; color: white; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); margin-bottom: 1rem; animation: fadeIn 1s ease; }
+        .section-divider p { font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .card { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-radius: 25px; box-shadow: var(--shadow-lg); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.5); animation: fadeInUp 0.6s ease backwards; }
+        .card:hover { transform: translateY(-10px) scale(1.02); box-shadow: var(--shadow-xl); }
+        .card-image { width: 100%; height: 220px; object-fit: cover; border-radius: 25px 25px 0 0; }
+        .card-image-container { overflow: hidden; border-radius: 25px 25px 0 0; position: relative; }
+        .card-badge { position: absolute; top: 1rem; right: 1rem; background: rgba(255, 255, 255, 0.95); padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 2rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .card-content { padding: 2rem; }
+        .card h2 { font-size: 1.6rem; margin-bottom: 1rem;}
+        .card h3 { font-size: 1.2rem; margin: 1.2rem 0 0.8rem;}
+        .card p, .card li { font-size: 0.95rem; }
+        .card li { padding: 0.6rem 0 0.6rem 2rem; }
+        .card li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: var(--success); font-size: 1rem; }
+        .card .highlight-box { padding: 1.2rem; margin: 1rem 0; }
+        .card .highlight-box h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+        footer { padding: 3rem 1.5rem 1.5rem; margin-top: 4rem; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(20px); color: white; border-top: 5px solid var(--primary); }
+        .footer-content { max-width: 1400px; margin: 0 auto; text-align: center; }
+        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 2rem; background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .signature-box { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 20px; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .university-name { font-size: 1.5rem; font-weight: 700; color: #fbbf24; margin-bottom: 1.5rem; display: block; }
+        .designers-title { font-size: 1.1rem; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.9); }
+        .signatures { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+        .signature { font-family: 'Caveat', cursive; font-size: 2.2rem; color: var(--accent); }
+        .supervisor { font-size: 1rem; color: rgba(255, 255, 255, 0.8); font-style: italic; margin-top: 2rem; }
+        .copyright { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; justify-content: center; gap: 1.5rem; }
+            .nav-controls { justify-content: center; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .section-divider h2 { font-size: 2rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .signatures { gap: 2rem; flex-direction: column; align-items: center; }
+        }
+        @media print { body { background: white; } .navbar { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-desktop"></i>
+                    <span>ScreenTech Pro</span>
+                </div>
+                <div class="nav-controls">
+                    <div class="btn-group">
+                        <button class="btn lang-btn active" onclick="changeLanguage('fr')" data-lang="fr" aria-label="Français">
+                            <i class="fas fa-flag"></i>
+                            <span data-i18n-key="langFr">Français</span>
+                        </button>
+                        <button class="btn lang-btn" onclick="changeLanguage('en')" data-lang="en" aria-label="English">
+                            <i class="fas fa-flag-usa"></i>
+                            <span data-i18n-key="langEn">English</span>
+                        </button>
+                        <button class="btn lang-btn" onclick="changeLanguage('ar')" data-lang="ar" aria-label="العربية">
+                            <i class="fas fa-flag"></i>
+                            <span data-i18n-key="langAr">العربية</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-i18n-key="mainTitle">Technologie des <span class="hero-gradient-text">Écrans</span></h1>
+                <p data-i18n-key="mainSubtitle">Guide complet sur le fonctionnement des écrans, leurs spécifications et leur relation avec les cartes graphiques</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="section-divider">
+                <h2 data-i18n-key="sectionTitle1">🖥️ Fondamentaux des Écrans</h2>
+                <p data-i18n-key="sectionSubtitle1">Comprendre les bases essentielles de la technologie d'affichage moderne</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&h=500&fit=crop" alt="Écran moderne" class="card-image"><div class="card-badge">🖥️</div></div><div class="card-content"><h2 data-i18n-key="cardTitle1">Qu'est-ce qu'un Écran ?</h2><p data-i18n-key="cardContent1">Un écran est le principal périphérique de sortie qui transforme les signaux de l'ordinateur en images. C'est notre interface visuelle avec le monde numérique.</p><h3 data-i18n-key="cardSubtitle1">Principe de Fonctionnement</h3><p data-i18n-key="cardContent1_2">Il reçoit les signaux de la carte graphique et les convertit en millions de points lumineux (pixels). Ce rafraîchissement constant crée l'illusion du mouvement.</p><div class="highlight-box"><h4 data-i18n-key="highlightTitle1">💡 Composants Principaux</h4><ul><li data-i18n-key="listItem1_1">Dalle d'affichage (LCD, OLED, etc.)</li><li data-i18n-key="listItem1_2">Système de rétroéclairage</li><li data-i18n-key="listItem1_3">Contrôleur vidéo et connectique</li></ul></div></div></div>
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=500&fit=crop" alt="Pixels en gros plan" class="card-image"><div class="card-badge">🎨</div></div><div class="card-content"><h2 data-i18n-key="cardTitle2">Les Pixels : Blocs de l'Image</h2><p data-i18n-key="cardContent2">Le pixel est l'unité de base d'une image numérique. Un écran est une grille de millions de pixels, chacun capable d'afficher une couleur précise.</p><h3 data-i18n-key="cardSubtitle2">Structure d'un Pixel</h3><p data-i18n-key="cardContent2_2">Chaque pixel est composé de trois sous-pixels : <strong>Rouge (R)</strong>, <strong>Vert (G)</strong>, et <strong>Bleu (B)</strong>.</p><div class="highlight-box"><h4 data-i18n-key="highlightTitle2">🌈 Synthèse Additive des Couleurs</h4><p data-i18n-key="highlightContent2">En variant l'intensité du Rouge, Vert et Bleu, un pixel peut afficher plus de 16 millions de couleurs. C'est le principe de la synthèse additive.</p></div></div></div>
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=800&h=500&fit=crop" alt="Résolution 4K" class="card-image"><div class="card-badge">📐</div></div><div class="card-content"><h2 data-i18n-key="cardTitle3">Résolution d'Écran</h2><p data-i18n-key="cardContent3">La résolution est le nombre total de pixels affichés (ex: 1920×1080). Une résolution plus élevée signifie plus de détails et une image plus nette.</p><h3 data-i18n-key="cardSubtitle3">Standards Courants</h3><ul><li data-i18n-key="listItem3_1"><strong>Full HD (1920×1080)</strong> - Standard actuel</li><li data-i18n-key="listItem3_2"><strong>QHD (2560×1440)</strong> - Idéal pour le gaming</li><li data-i18n-key="listItem3_3"><strong>4K UHD (3840×2160)</strong> - Haute définition</li></ul><div class="highlight-box"><h4 data-i18n-key="highlightTitle3">📊 Impact de la Résolution</h4><p data-i18n-key="highlightContent3">Une haute résolution offre une meilleure netteté, mais demande une carte graphique (GPU) plus puissante, surtout pour les jeux.</p></div></div></div>
+            </div>
+            <div class="section-divider"><h2 data-i18n-key="sectionTitle2">⚡ Performance et Fluidité</h2><p data-i18n-key="sectionSubtitle2">Les facteurs qui influencent la qualité et la réactivité de l'affichage</p></div>
+            <div class="cards-grid">
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&h=500&fit=crop" alt="Gaming monitor" class="card-image"><div class="card-badge">⚡</div></div><div class="card-content"><h2 data-i18n-key="cardTitle4">Taux de Rafraîchissement (Hz)</h2><p data-i18n-key="cardContent4">C'est le nombre d'images qu'un écran peut afficher par seconde. Un écran 144Hz est beaucoup plus fluide qu'un 60Hz standard, ce qui est crucial pour le gaming.</p><h3 data-i18n-key="cardSubtitle4">Différents Taux</h3><ul><li data-i18n-key="listItem4_1"><strong>60 Hz</strong> - Bureautique</li><li data-i18n-key="listItem4_2"><strong>144 Hz</strong> - Gaming compétitif</li><li data-i18n-key="listItem4_3"><strong>240 Hz+</strong> - E-sport professionnel</li></ul><div class="highlight-box"><h4 data-i18n-key="highlightTitle4">🎮 Avantages d'un Taux Élevé</h4><p data-i18n-key="highlightContent4">Réduit le flou de mouvement, améliore la réactivité et offre des mouvements plus fluides. Essentiel pour un avantage en jeu.</p></div></div></div>
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800&h=500&fit=crop" alt="Carte graphique" class="card-image"><div class="card-badge">🎮</div></div><div class="card-content"><h2 data-i18n-key="cardTitle5">Carte Graphique (GPU)</h2><p data-i18n-key="cardContent5">Le GPU (Graphics Processing Unit) est le moteur qui crée les images. Il effectue les calculs graphiques complexes, libérant le processeur (CPU) pour d'autres tâches.</p><h3 data-i18n-key="cardSubtitle5">Fonctions Principales</h3><ul><li data-i18n-key="listItem5_1">Calcul de la 3D</li><li data-i18n-key="listItem5_2">Application des textures et de l'éclairage</li><li data-i18n-key="listItem5_3">Anti-aliasing (lissage des bords)</li></ul><div class="highlight-box"><h4 data-i18n-key="highlightTitle5">💻 GPU Intégré vs Dédié</h4><p data-i18n-key="highlightContent5"><strong>Intégré :</strong> Dans le CPU, pour tâches basiques. <br><strong>Dédié :</strong> Carte séparée, puissante, nécessaire pour le gaming et la création.</p></div></div></div>
+                <div class="card"><div class="card-image-container"><img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&h=500&fit=crop" alt="Setup gaming" class="card-image"><div class="card-badge">🔗</div></div><div class="card-content"><h2 data-i18n-key="cardTitle6">Relation GPU - Écran</h2><p data-i18n-key="cardContent6">Pour une expérience fluide, le GPU et l'écran doivent être synchronisés. Leur bonne relation est la clé d'une image parfaite.</p><h3 data-i18n-key="cardSubtitle6">FPS vs Hz</h3><div class="highlight-box"><h4 data-i18n-key="highlightTitle6">🎯 Concepts Clés</h4><p data-i18n-key="highlightContent6_1"><strong>FPS (Frames Per Second):</strong> Images produites par le GPU par seconde.</p><p data-i18n-key="highlightContent6_2"><strong>Hz (Hertz):</strong> Images que l'écran peut afficher par seconde.</p></div><h3 data-i18n-key="cardSubtitle6_2">Technologies de Synchronisation</h3><p data-i18n-key="cardContent6_2">Elles synchronisent les FPS du GPU avec les Hz de l'écran pour éliminer la "déchirure d'image" (screen tearing) et les saccades.</p></div></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-desktop"></i> ScreenTech Pro
+                </div>
+                <div class="signature-box">
+                    <span class="university-name">
+                        المركز الجامعي بريكة<br>
+                        Centre Universitaire de Barika
+                    </span>
+                    <div class="designers-title" data-i18n-key="designersTitle">Conception et Réalisation:</div>
+                    <div class="signatures">
+                        <div class="signature" data-i18n-key="signature1">Youcef Okacha</div>
+                        <div class="signature" data-i18n-key="signature2">Mahdi Abidat</div>
+                    </div>
+                    <div class="supervisor">
+                         <span data-i18n-key="supervisorText">
+                            Sous la supervision de: Professeure Barkat
+                        </span>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p data-i18n-key="copyrightText">© 2024 ScreenTech Pro - Tous droits réservés | Projet Académique</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            fr: {
+                mainTitle: 'Technologie des <span class="hero-gradient-text">Écrans</span>',
+                mainSubtitle: "Guide complet sur le fonctionnement des écrans, leurs spécifications et leur relation avec les cartes graphiques.",
+                langFr: "Français", langEn: "English", langAr: "العربية",
+                sectionTitle1: "🖥️ Fondamentaux des Écrans", sectionSubtitle1: "Comprendre les bases essentielles de la technologie d'affichage moderne.",
+                cardTitle1: "Qu'est-ce qu'un Écran ?", cardContent1: "Un écran est le principal périphérique de sortie qui transforme les signaux de l'ordinateur en images. C'est notre interface visuelle avec le monde numérique.",
+                cardSubtitle1: "Principe de Fonctionnement", cardContent1_2: "Il reçoit les signaux de la carte graphique et les convertit en millions de points lumineux (pixels). Ce rafraîchissement constant crée l'illusion du mouvement.",
+                highlightTitle1: "💡 Composants Principaux", listItem1_1: "Dalle d'affichage (LCD, OLED, etc.)", listItem1_2: "Système de rétroéclairage", listItem1_3: "Contrôleur vidéo et connectique",
+                cardTitle2: "Les Pixels : Blocs de l'Image", cardContent2: "Le pixel est l'unité de base d'une image numérique. Un écran est une grille de millions de pixels, chacun capable d'afficher une couleur précise.",
+                cardSubtitle2: "Structure d'un Pixel", cardContent2_2: "Chaque pixel est composé de trois sous-pixels : <strong>Rouge (R)</strong>, <strong>Vert (G)</strong>, et <strong>Bleu (B)</strong>.",
+                highlightTitle2: "🌈 Synthèse Additive des Couleurs", highlightContent2: "En variant l'intensité du Rouge, Vert et Bleu, un pixel peut afficher plus de 16 millions de couleurs. C'est le principe de la synthèse additive.",
+                cardTitle3: "Résolution d'Écran", cardContent3: "La résolution est le nombre total de pixels affichés (ex: 1920×1080). Une résolution plus élevée signifie plus de détails et une image plus nette.",
+                cardSubtitle3: "Standards Courants", listItem3_1: "<strong>Full HD (1920×1080)</strong> - Standard actuel", listItem3_2: "<strong>QHD (2560×1440)</strong> - Idéal pour le gaming", listItem3_3: "<strong>4K UHD (3840×2160)</strong> - Haute définition",
+                highlightTitle3: "📊 Impact de la Résolution", highlightContent3: "Une haute résolution offre une meilleure netteté, mais demande une carte graphique (GPU) plus puissante, surtout pour les jeux.",
+                sectionTitle2: "⚡ Performance et Fluidité", sectionSubtitle2: "Les facteurs qui influencent la qualité et la réactivité de l'affichage",
+                cardTitle4: "Taux de Rafraîchissement (Hz)", cardContent4: "C'est le nombre d'images qu'un écran peut afficher par seconde. Un écran 144Hz est beaucoup plus fluide qu'un 60Hz standard, ce qui est crucial pour le gaming.",
+                cardSubtitle4: "Différents Taux", listItem4_1: "<strong>60 Hz</strong> - Bureautique", listItem4_2: "<strong>144 Hz</strong> - Gaming compétitif", listItem4_3: "<strong>240 Hz+</strong> - E-sport professionnel",
+                highlightTitle4: "🎮 Avantages d'un Taux Élevé", highlightContent4: "Réduit le flou de mouvement, améliore la réactivité et offre des mouvements plus fluides. Essentiel pour un avantage en jeu.",
+                cardTitle5: "Carte Graphique (GPU)", cardContent5: "Le GPU (Graphics Processing Unit) est le moteur qui crée les images. Il effectue les calculs graphiques complexes, libérant le processeur (CPU) pour d'autres tâches.",
+                cardSubtitle5: "Fonctions Principales", listItem5_1: "Calcul de la 3D", listItem5_2: "Application des textures et de l'éclairage", listItem5_3: "Anti-aliasing (lissage des bords)",
+                highlightTitle5: "💻 GPU Intégré vs Dédié", highlightContent5: "<strong>Intégré :</strong> Dans le CPU, pour tâches basiques. <br><strong>Dédié :</strong> Carte séparée, puissante, nécessaire pour le gaming et la création.",
+                cardTitle6: "Relation GPU - Écran", cardContent6: "Pour une expérience fluide, le GPU et l'écran doivent être synchronisés. Leur bonne relation est la clé d'une image parfaite.",
+                cardSubtitle6: "FPS vs Hz", highlightTitle6: "🎯 Concepts Clés", highlightContent6_1: "<strong>FPS (Frames Per Second):</strong> Images produites par le GPU par seconde.", highlightContent6_2: "<strong>Hz (Hertz):</strong> Images que l'écran peut afficher par seconde.",
+                cardSubtitle6_2: "Technologies de Synchronisation", cardContent6_2: "Elles synchronisent les FPS du GPU avec les Hz de l'écran pour éliminer la \"déchirure d'image\" (screen tearing) et les saccades.",
+                designersTitle: "Conception et Réalisation:", signature1: "Youcef Aksa", signature2: "Mahdi Abidat",
+                supervisorText: "Sous la supervision de: Professeure Barkat",
+                copyrightText: ""
+            },
+            en: {
+                mainTitle: 'Screen <span class="hero-gradient-text">Technology</span>',
+                mainSubtitle: "A complete guide to how screens work, their specifications, and their relationship with graphics cards.",
+                langFr: "Français", langEn: "English", langAr: "العربية",
+                sectionTitle1: "🖥️ Screen Fundamentals", sectionSubtitle1: "Understanding the essential basics of modern display technology.",
+                cardTitle1: "What is a Screen?", cardContent1: "A screen is the main output device that transforms computer signals into images. It is our visual interface with the digital world.",
+                cardSubtitle1: "How it Works", cardContent1_2: "It receives signals from the graphics card and converts them into millions of light points (pixels). This constant refresh creates the illusion of movement.",
+                highlightTitle1: "💡 Main Components", listItem1_1: "Display Panel (LCD, OLED, etc.)", listItem1_2: "Backlight System", listItem1_3: "Video Controller & Ports",
+                cardTitle2: "Pixels: The Building Blocks", cardContent2: "The pixel is the basic unit of a digital image. A screen is a grid of millions of pixels, each capable of displaying a specific color.",
+                cardSubtitle2: "Pixel Structure", cardContent2_2: "Each pixel is composed of three sub-pixels: <strong>Red (R)</strong>, <strong>Green (G)</strong>, and <strong>Blue (B)</strong>.",
+                highlightTitle2: "🌈 Additive Color Synthesis", highlightContent2: "By varying the intensity of Red, Green, and Blue, a pixel can display over 16 million colors. This is the principle of additive synthesis.",
+                cardTitle3: "Screen Resolution", cardContent3: "Resolution is the total number of pixels displayed (e.g., 1920×1080). Higher resolution means more detail and a sharper image.",
+                cardSubtitle3: "Common Standards", listItem3_1: "<strong>Full HD (1920×1080)</strong> - Current standard", listItem3_2: "<strong>QHD (2560×1440)</strong> - Ideal for gaming", listItem3_3: "<strong>4K UHD (3840×2160)</strong> - High definition",
+                highlightTitle3: "📊 Impact of Resolution", highlightContent3: "High resolution offers better sharpness but requires a more powerful graphics card (GPU), especially for gaming.",
+                sectionTitle2: "⚡ Performance and Fluidity", sectionSubtitle2: "The factors that influence the quality and responsiveness of the display",
+                cardTitle4: "Refresh Rate (Hz)", cardContent4: "This is the number of images a screen can display per second. A 144Hz screen is much smoother than a standard 60Hz, which is crucial for gaming.",
+                cardSubtitle4: "Different Rates", listItem4_1: "<strong>60 Hz</strong> - Office work", listItem4_2: "<strong>144 Hz</strong> - Competitive gaming", listItem4_3: "<strong>240 Hz+</strong> - Professional e-sports",
+                highlightTitle4: "🎮 Benefits of a High Rate", highlightContent4: "Reduces motion blur, improves responsiveness, and provides smoother movements. Essential for a competitive edge in gaming.",
+                cardTitle5: "Graphics Card (GPU)", cardContent5: "The GPU (Graphics Processing Unit) is the engine that creates the images. It performs complex graphics calculations, freeing up the main processor (CPU) for other tasks.",
+                cardSubtitle5: "Main Functions", listItem5_1: "3D Calculation", listItem5_2: "Applying textures and lighting", listItem5_3: "Anti-aliasing (edge smoothing)",
+                highlightTitle5: "💻 Integrated vs Dedicated GPU", highlightContent5: "<strong>Integrated:</strong> In the CPU, for basic tasks. <br><strong>Dedicated:</strong> Separate card, powerful, necessary for gaming and creation.",
+                cardTitle6: "GPU - Screen Relationship", cardContent6: "For a smooth experience, the GPU and the screen must be synchronized. Their good relationship is the key to a perfect image.",
+                cardSubtitle6: "FPS vs Hz", highlightTitle6: "🎯 Key Concepts", highlightContent6_1: "<strong>FPS (Frames Per Second):</strong> Images produced by the GPU per second.", highlightContent6_2: "<strong>Hz (Hertz):</strong> Images the screen can display per second.",
+                cardSubtitle6_2: "Synchronization Technologies", cardContent6_2: "They synchronize the GPU's FPS with the screen's Hz to eliminate 'screen tearing' and stuttering.",
+                designersTitle: "Design and Implementation:", signature1: "Youcef Aksa", signature2: "Mahdi Abidat",
+                supervisorText: "Under the supervision of: Professeure Barkat",
+                copyrightText: ""
+            },
+            ar: {
+                mainTitle: '<span class="hero-gradient-text">تقنية</span> الشاشات',
+                mainSubtitle: "دليل شامل حول كيفية عمل الشاشات، ومواصفاتها، وعلاقتها ببطاقات الرسوميات.",
+                langFr: "Français", langEn: "English", langAr: "العربية",
+                sectionTitle1: "🖥️ أساسيات الشاشات", sectionSubtitle1: "فهم المبادئ الأساسية لتقنية العرض الحديثة.",
+                cardTitle1: "ما هي الشاشة؟", cardContent1: "الشاشة هي جهاز الإخراج الرئيسي الذي يحول إشارات الكمبيوتر إلى صور. هي واجهتنا المرئية مع العالم الرقمي.",
+                cardSubtitle1: "مبدأ العمل", cardContent1_2: "تستقبل الإشارات من بطاقة الرسوميات وتحولها إلى ملايين النقاط الضوئية (بكسل). هذا التحديث المستمر يخلق وهم الحركة.",
+                highlightTitle1: "💡 المكونات الرئيسية", listItem1_1: "لوحة العرض (LCD, OLED, إلخ)", listItem1_2: "نظام الإضاءة الخلفية", listItem1_3: "وحدة التحكم والمنافذ",
+                cardTitle2: "البكسل: وحدة بناء الصورة", cardContent2: "البكسل هو الوحدة الأساسية للصورة الرقمية. الشاشة عبارة عن شبكة من ملايين البكسلات، كل منها قادر على عرض لون معين.",
+                cardSubtitle2: "بنية البكسل", cardContent2_2: "يتكون كل بكسل من ثلاثة بكسلات فرعية: <strong>الأحمر (R)</strong>, <strong>الأخضر (G)</strong>, و <strong>الأزرق (B)</strong>.",
+                highlightTitle2: "🌈 التركيب اللوني الجمعي", highlightContent2: "عبر تغيير شدة الأحمر والأخضر والأزرق، يمكن للبكسل عرض أكثر من 16 مليون لون. هذا هو مبدأ التركيب الجمعي.",
+                cardTitle3: "دقة الشاشة", cardContent3: "الدقة هي العدد الإجمالي للبكسلات المعروضة (مثال: 1920×1080). دقة أعلى تعني تفاصيل أكثر وصورة أوضح.",
+                cardSubtitle3: "المعايير الشائعة", listItem3_1: "<strong>Full HD (1920×1080)</strong> - المعيار الحالي", listItem3_2: "<strong>QHD (2560×1440)</strong> - مثالية للألعاب", listItem3_3: "<strong>4K UHD (3840×2160)</strong> - دقة عالية",
+                highlightTitle3: "📊 تأثير الدقة", highlightContent3: "الدقة العالية توفر وضوحًا أفضل ولكنها تتطلب بطاقة رسوميات (GPU) أقوى، خاصة للألعاب.",
+                sectionTitle2: "⚡ الأداء والسلاسة", sectionSubtitle2: "العوامل التي تؤثر على جودة واستجابة العرض",
+                cardTitle4: "معدل التحديث (Hz)", cardContent4: "هو عدد الصور التي يمكن للشاشة عرضها في الثانية. شاشة 144Hz أكثر سلاسة بكثير من شاشة 60Hz القياسية، وهو أمر حاسم للألعاب.",
+                cardSubtitle4: "معدلات مختلفة", listItem4_1: "<strong>60 Hz</strong> - عمل مكتبي", listItem4_2: "<strong>144 Hz</strong> - ألعاب تنافسية", listItem4_3: "<strong>240 Hz+</strong> - رياضة إلكترونية احترافية",
+                highlightTitle4: "🎮 فوائد المعدل المرتفع", highlightContent4: "يقلل من ضبابية الحركة، ويحسن الاستجابة، ويوفر حركات أكثر سلاسة. ضروري للحصول على ميزة تنافسية في الألعاب.",
+                cardTitle5: "بطاقة الرسوميات (GPU)", cardContent5: "وحدة معالجة الرسوميات (GPU) هي المحرك الذي ينشئ الصور. يقوم بإجراء حسابات رسومية معقدة، مما يحرر المعالج الرئيسي (CPU) لمهام أخرى.",
+                cardSubtitle5: "الوظائف الرئيسية", listItem5_1: "حسابات ثلاثية الأبعاد", listItem5_2: "تطبيق الإكساءات والإضاءة", listItem5_3: "تنعيم الحواف (Anti-aliasing)",
+                highlightTitle5: "💻 GPU مدمج مقابل مخصص", highlightContent5: "<strong>مدمج:</strong> داخل المعالج الرئيسي، للمهام الأساسية. <br><strong>مخصص:</strong> بطاقة منفصلة، قوية، ضرورية للألعاب وصناعة المحتوى.",
+                cardTitle6: "العلاقة بين GPU والشاشة", cardContent6: "للحصول على تجربة سلسة، يجب مزامنة وحدة معالجة الرسومات والشاشة. علاقتهما الجيدة هي مفتاح الصورة المثالية.",
+                cardSubtitle6: "FPS مقابل Hz", highlightTitle6: "🎯 مفاهيم أساسية", highlightContent6_1: "<strong>FPS (إطار في الثانية):</strong> الصور التي تنتجها بطاقة الرسوميات في الثانية.", highlightContent6_2: "<strong>Hz (هرتز):</strong> الصور التي يمكن للشاشة عرضها في الثانية.",
+                cardSubtitle6_2: "تقنيات المزامنة", cardContent6_2: "تقوم بمزامنة FPS الخاص بالـ GPU مع Hz الخاص بالشاشة للقضاء على 'تمزق الصورة' (screen tearing) والتقطيع.",
+                designersTitle: "تصميم وإنجاز:", signature1: "يوسف عكسه", signature2: "مهدي عبيدات",
+                supervisorText: "تحت إشراف: الأستاذة بركات",
+                copyrightText: ""
+            }
+        };
+        
+        function changeLanguage(lang) {
+            const trans = translations[lang];
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) btn.classList.add('active');
+            });
+            document.documentElement.lang = lang;
+            document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+            const elementsToTranslate = document.querySelectorAll('[data-i18n-key]');
+            elementsToTranslate.forEach(el => {
+                const key = el.dataset.i18nKey;
+                if (trans[key]) {
+                    el.innerHTML = trans[key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
